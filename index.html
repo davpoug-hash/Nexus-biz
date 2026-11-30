@@ -674,77 +674,7 @@
                     <button class="btn-read-more" onclick="openArticle(2)">Lire l'article complet</button>
                 </div>
             </div>
-
-            <!-- VUE DÉTAILLÉE ARTICLE 1 -->
-            <div id="article-detail-1" class="article-detail-view">
-                <button class="btn-back-list" onclick="closeArticle()">← Retour aux articles</button>
-                <h2 style="color: var(--neon-blue); margin-bottom: 20px;">L'Art du Freelance: Guide Stratégique & Templates</h2>
-                <div class="article-content">
-Le freelancing représente bien plus qu'une simple alternative au salariat: c'est l'opportunité de bâtir une véritable entreprise autour de votre expertise. Retrouvez ci-dessous un aperçu des piliers développés dans l'e-book complet :
-
-1. Trouver son Positionnement et sa Niche
-La règle d'or: Évitez de vous adresser à tout le monde. Plus votre offre est spécialisée, plus vous pouvez facturer cher en résolvant un problème critique pour un client précis.
-La méthode PVU (Proposition de Valeur Unique): Croisez vos compétences pointues, vos affinités professionnelles et la demande réelle du marché.
-
-2. Cadre Légal, Financier et Calcul du TJM
-Choix du statut: Comparatif détaillé entre la micro-entreprise (simplicité), le portage salarial (protection sociale et chômage) et la société (SASU/EURL pour les gros chiffres d'affaires).
-Définition du TJM (Taux Journalier Moyen): Ne calculez pas votre taux en divisant simplement un salaire net. Intégrez vos charges, vos cotisations, vos congés et vos 160-180 jours facturables réels par an.
-
-3. Stratégie d'Acquisition Client
-Diversification des canaux :
-- Le réseau et la recommandation (le canal le plus rentable).
-- Le personal branding sur LinkedIn (partage d'expertises et de cas pratiques).
-- Les plateformes spécialisées pour démarrer (Malt, Upwork).
-- La prospection ciblée (cold outreach).
-
-4. Templates Pratiques Inclus dans l'E-book
-L'e-book intègre des modèles prêts à l'emploi :
-- Template 1: Le Brief Client Structuré (Objectifs, cible, livrables, calendrier et budget).
-- Template 2: L'E-mail de Relance Prospect (Professionnel, poli et orienté conversion).
-                </div>
-                <div style="text-align: center; margin-top: 30px;">
-                    <a href="https://wixbnslt.mychariow.shop/prd_0xfup0yv" target="_blank" class="btn-download-pdf">Clique et télécharger le pdf pour approfondir ton apprentissage</a>
-                </div>
-            </div>
-
-            <!-- VUE DÉTAILLÉE ARTICLE 2 -->
-            <div id="article-detail-2" class="article-detail-view">
-                <button class="btn-back-list" onclick="closeArticle()">← Retour aux articles</button>
-                <h2 style="color: var(--neon-blue); margin-bottom: 20px;">Comment gérer son business en créant un site web performant</h2>
-                <div class="article-content">
-Le site internet n'est plus une simple vitrine numérique : c'est le moteur central de votre entreprise en ligne. Que vous vendiez des produits physiques, des formations, des infoproduits ou des services en freelance, votre site travaille pour vous 24h/24.
-
-Voici les étapes clés pour piloter votre activité grâce à un site web :
-
-1. Clarifier son modèle économique avant de coder
-Avant de choisir un outil, définissez précisément ce que vous vendez :
-- E-commerce: Vente de biens physiques (gestion des stocks et logistique).
-- Infoproduits / Formations: Vente de contenu dématérialisé (cours en ligne, ebooks, abonnements).
-- Services / Consulting: Vitrine professionnelle axée sur l'expertise et la prise de rendez-vous.
-
-2. Choisir la bonne plateforme technique
-Adaptez l'outil à votre niveau et à vos objectifs :
-- WordPress + WooCommerce: Idéal pour une flexibilité totale et un référencement naturel (SEO) puissant.
-- Shopify: La référence absolue pour le e-commerce pur grâce à sa stabilité et ses paiements intégrés.
-- Chariow ou Systeme.io: Parfait pour les créateurs d'infoproduits et les tunnels de vente ultra-rapides en Afrique et à l'international.
-
-3. Structurer son site pour convertir
-Un beau site qui ne convertit pas ne sert à rien. Votre architecture doit répondre à une logique commerciale :
-- Une page d'accueil claire: En moins de 3 secondes, le visiteur doit comprendre votre proposition de valeur.
-- Des pages de vente orientées bénéfices: Mettez en avant les problèmes que vous résolvez pour vos clients, étayés par des avis et des témoignages.
-- Un tunnel de paiement fluide: Réduisez au maximum le nombre de champs à remplir pour éviter les abandons de panier.
-
-4. Piloter l'activité avec les bons indicateurs (KPI)
-Gérer son business, c'est analyser les chiffres pour prendre les bonnes décisions :
-- Suivez régulièrement votre trafic (provenance et volume).
-- Analysez votre taux de conversion (pourcentage de visiteurs qui achètent ou s'inscrivent).
-- Calculez votre coût d'acquisition client pour rentabiliser vos efforts marketing.
-                </div>
-                <div style="text-align: center; margin-top: 30px;">
-                    <a href="https://wixbnslt.mychariow.shop/prd_gjhbqwd0" target="_blank" class="btn-download-pdf">Clique et télécharger le pdf pour approfondir ton apprentissage</a>
-                </div>
-            </div>
-
+        <div id="articles-list"></div>                
             <!-- Espace Formulaire Brevo (Articles) -->
             <div style="margin-top: 60px;">
                 <div class="sib-form" style="text-align: center;">
@@ -888,6 +818,99 @@ Gérer son business, c'est analyser les chiffres pour prendre les bonnes décisi
                 closeContactModal();
             }
         }
+    </script>
+    <script>
+  (function () {
+    const container = document.getElementById("articles-list");
+    let articlesData = [];
+
+    function escapeHtml(text) {
+      return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getDetailView() {
+      let view = document.getElementById("article-detail-dynamic");
+      if (view) return view;
+
+      const articlesContainer = document.querySelector("#page-articles .articles-container") || document.body;
+      view = document.createElement("div");
+      view.id = "article-detail-dynamic";
+      view.className = "article-detail-view";
+      view.innerHTML = `
+        <button class="btn-back-list" type="button" onclick="closeArticle()">← Retour aux articles</button>
+        <h2 style="color: var(--neon-blue, #00f0ff); margin-bottom: 20px;"></h2>
+        <div class="article-content"></div>
+      `;
+      articlesContainer.appendChild(view);
+      return view;
+    }
+
+    window.openArticle = function (indexOrId) {
+      const article =
+        articlesData.find((item) => String(item.id) === String(indexOrId)) ||
+        articlesData[Number(indexOrId) - 1];
+      if (!article) return;
+
+      const listView = document.getElementById("articles-list-view");
+      if (listView) listView.style.display = "none";
+
+      document.querySelectorAll(".article-detail-view").forEach((el) => {
+        el.classList.remove("active", "actif");
+        el.style.display = "none";
+      });
+
+      const detailView = getDetailView();
+      detailView.querySelector("h2").textContent = article.titre || "";
+      detailView.querySelector(".article-content").innerHTML = article.contenu || article.resume || "";
+      detailView.style.display = "block";
+      detailView.classList.add("active", "actif");
+      window.scrollTo({ top: 150, behavior: "smooth" });
+    };
+
+    window.closeArticle = function () {
+      document.querySelectorAll(".article-detail-view").forEach((el) => {
+        el.classList.remove("active", "actif");
+        el.style.display = "none";
+      });
+      const listView = document.getElementById("articles-list-view");
+      if (listView) listView.style.display = "block";
+    };
+
+    if (!container) return;
+
+    fetch("./articles.json", { cache: "no-store" })
+      .then((res) => {
+        if (!res.ok) throw new Error("Erreur de chargement");
+        return res.json();
+      })
+      .then((articles) => {
+        articlesData = Array.isArray(articles) ? articles : [];
+        if (articlesData.length === 0) {
+          container.innerHTML = "<p>Aucun article disponible.</p>";
+          return;
+        }
+
+        container.innerHTML = articlesData
+          .map((art, index) => {
+            const num = index + 1;
+            return `
+              <div class="article-card-preview">
+                <h2>${escapeHtml(art.titre)}</h2>
+                <p class="article-excerpt">${escapeHtml(art.resume)}</p>
+                <button class="btn-read-more" type="button" onclick="openArticle(${num})">Lire l'article complet</button>
+              </div>
+            `;
+          })
+          .join("");
+      })
+      .catch(() => {
+        container.innerHTML = "<p>Impossible de charger articles.json.</p>";
+      });
+  })();
     </script>
     <script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
 </body>
