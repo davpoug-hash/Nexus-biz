@@ -840,6 +840,10 @@
         articlesData[Number(indexOrId) - 1];
       if (!article) return;
 
+      if (typeof switchPage === "function") {
+        switchPage("articles");
+      }
+
       const listView = document.getElementById("articles-list-view");
       if (listView) listView.style.display = "none";
 
@@ -853,6 +857,11 @@
       detailView.querySelector(".article-content").innerHTML = article.contenu || article.resume || "";
       detailView.style.display = "block";
       detailView.classList.add("active", "actif");
+
+      if (article.id) {
+        history.replaceState(null, "", "#article-" + article.id);
+      }
+
       window.scrollTo({ top: 150, behavior: "smooth" });
     };
 
@@ -863,6 +872,7 @@
       });
       const listView = document.getElementById("articles-list-view");
       if (listView) listView.style.display = "block";
+      history.replaceState(null, "", window.location.pathname);
     };
 
     if (!container) return;
@@ -891,6 +901,12 @@
             `;
           })
           .join("");
+
+        const hash = window.location.hash;
+        if (hash && hash.startsWith("#article-")) {
+          const targetId = hash.replace("#article-", "");
+          openArticle(targetId);
+        }
       })
       .catch(() => {
         container.innerHTML = "<p>Impossible de charger articles.json.</p>";
