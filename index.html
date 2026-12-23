@@ -6,7 +6,8 @@
     <title>Nexus Business // Hub Stratégique</title>
     <!-- Polices Google -->
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
-    
+    <link rel="icon" type="image/jpeg" href="https://i.ibb.co/chbVVxcb/Messenger-creation-1186321790430197.jpg">
+<link rel="apple-touch-icon" href="https://i.ibb.co/chbVVxcb/Messenger-creation-1186321790430197.jpg">
     <!-- Styles Brevo Form requis -->
     <style>
         @font-face {
@@ -143,12 +144,28 @@
         .logo {
             font-size: 1.5rem;
             font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
             background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             text-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
         }
+       .logo img {
+            height: 40px;
+            width: 40px;
+            object-fit: cover;
+            border-radius: 10px;
+            mix-blend-mode: screen;
+            filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.55)) contrast(1.08);
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
 
+       .logo:hover img {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 14px rgba(168, 85, 247, 0.75));
+        }
         nav ul {
             display: flex;
             list-style: none;
@@ -522,8 +539,7 @@
 <body>
 
     <!-- HEADER -->
-    <header>
-        <div class="logo">NEXUS // BUSINESS</div>
+    <header><div class="logo"><img src="https://i.ibb.co/chbVVxcb/Messenger-creation-1186321790430197.jpg" alt="Nexus Bus"><span>NEXUS // BUSINESS</span></div>
         <nav>
             <ul>
                 <li><a onclick="switchPage('accueil')" class="nav-link active" id="link-accueil">Accueil</a></li>
